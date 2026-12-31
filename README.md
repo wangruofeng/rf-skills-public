@@ -1,29 +1,78 @@
 # rf-skills-public
 
-这里维护 4 个通用技能。仓库名中的 public 表示计划用途，当前 GitHub 仓库为私有。
+**简体中文** · [English](README.en.md) · [安装](#安装) · [MIT](LICENSE)
 
-将所需的 `skills/<名称>/` 目录复制到项目的 `.agents/skills/`，保留子目录。同名目录已存在时先比较内容。重新打开项目后按名称使用。
+四个可以单独安装的编程助手技能，涵盖项目文档、应用图标、网站素材和页面入口。仓库目前为私有，仅获授权的用户可克隆。
 
-## [rf-github-readme-polish](skills/rf-github-readme-polish/SKILL.md)
+| 想做的事 | 选择技能 | 准备工作 |
+| --- | --- | --- |
+| 让读者一眼找到项目用途和上手步骤 | [rf-github-readme-polish](skills/rf-github-readme-polish/SKILL.md) | 目标仓库和已有资料 |
+| 检查应用图标在 Dock 里为什么显得偏大 | [rf-macos-app-icon](skills/rf-macos-app-icon/SKILL.md) | macOS、图标源文件和项目构建工具 |
+| 从一份 SVG 导出网站图标和分享卡片 | [rf-svg-site-assets](skills/rf-svg-site-assets/SKILL.md) | Python 3、librsvg |
+| 给静态站点添加可开关的统计页入口 | [rf-hidden-page](skills/rf-hidden-page/SKILL.md) | 可修改的站点和浏览器 |
 
-使用目标仓库的现有资料，发布截图前检查隐私。
+## 安装
 
-> $rf-github-readme-polish 用现有资料整理 README 首屏，保留安装说明和许可证。
+在有 GitHub 访问权限的环境中获取仓库。已有本地副本时直接进入仓库根目录。
 
-## [rf-macos-app-icon](skills/rf-macos-app-icon/SKILL.md)
+```sh
+git clone https://github.com/wangruofeng/rf-skills-public.git
+cd rf-skills-public
+```
 
-适用于 macOS，按目标项目准备 Xcode 和系统图标工具。
+macOS 或 Linux 用户可以二选一。把路径换成**已存在的目标项目根目录**。第二个参数使用表格里的技能名。
 
-> $rf-macos-app-icon 检查应用图标在 Dock 中的透明留边，先给出修改建议。
+```sh
+# 只安装网站素材技能
+sh install.sh "/path/to/project" rf-svg-site-assets
 
-## [rf-svg-site-assets](skills/rf-svg-site-assets/SKILL.md)
+# 或者一次安装全部四个
+sh install.sh "/path/to/project"
+```
 
-需要 Python 3 和 librsvg 提供的 rsvg-convert。
+脚本把技能复制到目标项目的 `.agents/skills/`。它会先检查整批文件，遇到同名入口或软链接父目录就停止，不会覆盖已有安装。它不安装外部依赖，也不改全局设置。
 
-> $rf-svg-site-assets 根据项目里自有的 SVG 标志生成网站图标，核对尺寸和元数据。
+手动安装时，从 [skills](skills/) 复制需要的完整子目录到 `.agents/skills/`。使用 Claude Code 时可放在 `.claude/skills/`。保留目录里的脚本、模板和参考文件。重新打开目标项目，在 Codex 中输入下方示例。已有同名全局技能时，可让助手直接读取项目内的 `SKILL.md`。
 
-## [rf-hidden-page](skills/rf-hidden-page/SKILL.md)
+## 使用示例
 
-只控制入口显示。敏感数据和写操作必须另做服务端鉴权。
+### 整理 README
 
-> $rf-hidden-page 用模拟数据做一个隐藏的只读统计页，检查关闭后刷新页面的表现。
+> $rf-github-readme-polish 先从项目源码确认启动命令，再精简中英文 README 的首屏。保留安装说明和许可链接，列出无法验证的数字，先不要推送。
+
+检查两种语言的统计、图片和相对链接。公开截图前先移除账号、令牌和个人路径。
+
+### 检查 macOS 图标
+
+> $rf-macos-app-icon 这个图标在 Dock 里比旁边的应用大一圈。先检查透明留边、实际打包的图标资源和运行时覆盖，再建议改法。暂时保留源文件。
+
+[ICNS 指南](skills/rf-macos-app-icon/references/icns.md)适用于传统图标。验收时用相同 Dock 缩放比例比较实际效果。
+
+### 生成网站素材
+
+> $rf-svg-site-assets 从项目的 SVG 标志生成 favicon、PWA 图标和分享图。先写入预览目录，检查尺寸，再列出需要同步的页面和 manifest。
+
+在本仓库根目录用[示例标志](examples/mark.svg)试跑。macOS 可用 `brew install librsvg` 安装转换器，Debian 或 Ubuntu 可用 `sudo apt install librsvg2-bin`。
+
+```sh
+python3 skills/rf-svg-site-assets/scripts/generate_site_assets.py \
+  examples/mark.svg --output-dir .preview \
+  --brand "Field Notes" --tagline "Ideas worth keeping" \
+  --site-url https://example.com
+```
+
+预期得到 7 张 PNG 和 1 张 SVG，包括 1200 × 630 的分享图。重复执行会替换同名输出。脚本只生成素材，页面标签和 manifest 需要另外更新。
+
+### 隐藏页面入口
+
+> $rf-hidden-page 用模拟数据做一个只读统计页。首页用 /?admin=1 开启，/?admin=0 关闭。测试刷新、浏览器后退和多标签页退出。
+
+[示例脚本](skills/rf-hidden-page/assets/hidden-page.js)只控制入口和跳转。知道参数的人也能打开页面，静态资源仍可下载。私有数据和写入操作必须由服务端验证权限。
+
+## 更新与移除
+
+先比较新旧目录，备份自己的修改，再手动替换对应技能目录。卸载时只删除本次安装的目录，保留其他技能。
+
+## 许可证
+
+[MIT License](LICENSE) · © 2026 wangruofeng
