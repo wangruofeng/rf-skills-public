@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md) · [安装](#安装) · [MIT](LICENSE) · [v1.0.0](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
 
-四个可以单独安装的编程助手技能，涵盖项目文档、应用图标、网站素材和页面入口。仓库目前为私有，仅获授权的用户可克隆。
+四个可以单独安装的编程助手技能，涵盖项目文档、应用图标、网站素材和页面入口。
 
 | 想做的事 | 选择技能 | 准备工作 |
 | --- | --- | --- |
@@ -15,7 +15,7 @@
 
 ### 1. 自然语言安装（推荐）
 
-在目标项目里打开 Codex 或 Claude Code，直接发送下面这句话。仓库目前为私有，运行助手的环境需要有 GitHub 仓库读取权限。
+在目标项目里打开 Codex 或 Claude Code，直接发送下面这句话。
 
 > 请从 https://github.com/wangruofeng/rf-skills-public 安装 `rf-svg-site-assets` 到当前项目，保留已有的同名技能。安装后检查能否读取 `SKILL.md`，告诉我怎么调用。
 
@@ -23,7 +23,7 @@
 
 ### 2. 使用 skills CLI
 
-在目标项目根目录运行 [skills CLI](https://github.com/vercel-labs/skills)。需要 Git、Node.js、npx 和已授权的 Git 凭据。先查看列表，再任选一种安装范围。确认没有同名冲突后再使用 `-y` 跳过确认。
+在目标项目根目录运行 [skills CLI](https://github.com/vercel-labs/skills)。需要 Git、Node.js 和 npx。先查看列表，再任选一种安装范围。确认没有同名冲突后再使用 `-y` 跳过确认。
 
 ```sh
 # 查看可用技能
