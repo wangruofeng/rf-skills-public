@@ -1,6 +1,6 @@
 # rf-skills-public
 
-[简体中文](README.md) · **English** · [Install](#install) · [MIT](LICENSE)
+[简体中文](README.md) · **English** · [Install](#install) · [MIT](LICENSE) · [v1.0.0](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Four independently installable agent skills for documentation, app icons, web assets, and page visibility. This repository is private. Cloning requires access.
 
@@ -8,7 +8,7 @@ Four independently installable agent skills for documentation, app icons, web as
 | --- | --- | --- |
 | Make the purpose and first steps easy to find | [rf-github-readme-polish](skills/rf-github-readme-polish/SKILL.md) | A checkout and existing project materials |
 | Investigate an oversized Dock icon | [rf-macos-app-icon](skills/rf-macos-app-icon/SKILL.md) | macOS, source artwork, project build tools |
-| Export icons and a social card from one SVG | [rf-svg-site-assets](skills/rf-svg-site-assets/SKILL.md) | Python 3 and librsvg |
+| Export icons and a social card from one SVG | [rf-svg-site-assets](skills/rf-svg-site-assets/SKILL.md) | Python 3.10+ and librsvg |
 | Toggle a dashboard entry on a static site | [rf-hidden-page](skills/rf-hidden-page/SKILL.md) | An editable site and a browser |
 
 ## Install
@@ -61,9 +61,11 @@ python3 skills/rf-svg-site-assets/scripts/generate_site_assets.py \
   --site-url https://example.com
 ```
 
-Expect seven PNGs and one SVG, including a 1200 × 630 social card. Running again replaces files with the same names. Update page metadata and the manifest separately.
+Expect seven PNGs and one SVG, including a 1200 × 630 social card. Use a separate output directory. Rendering and validation finish before replacing previous results. Output symlinks and input collisions are rejected. Omit `--tagline` to leave the subtitle blank. Update page metadata and the manifest separately.
 
 ### Hide an entry point
+
+> A visibility toggle cannot protect confidential data. Enforce authorization on the server.
 
 > $rf-hidden-page Build a read-only dashboard with sample data. Enable it from /?admin=1 and disable it with /?admin=0. Test reloads, back navigation, and signing out across tabs.
 
@@ -74,5 +76,7 @@ The [sample script](skills/rf-hidden-page/assets/hidden-page.js) controls visibi
 Compare folders and back up local edits before replacing an installed skill manually. To uninstall, remove only the directories you installed.
 
 ## License
+
+The installer copies the MIT license into every installed skill. When copying manually, include the [license](LICENSE) with each folder.
 
 [MIT License](LICENSE) · © 2026 wangruofeng

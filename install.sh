@@ -5,6 +5,8 @@ usage() {
   exit 2
 }
 [ "$#" -ge 1 ] && [ "$#" -le 2 ] && [ -d "$1" ] || usage
+license=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)/LICENSE
+test -f "$license" && test -r "$license" || { echo 'Missing LICENSE' >&2; exit 1; }
 src=$(CDPATH='' cd -P "$(dirname "$0")" && pwd)/skills
 project=$(CDPATH='' cd -P "$1" && pwd)
 dest="$project/.agents/skills"
@@ -51,5 +53,6 @@ for name do
     mkdir -p "$dest/$name/$(dirname "$file")"
     cp "$src/$name/$file" "$dest/$name/$file"
   done
+  cp "$license" "$dest/$name/LICENSE"
   printf 'Installed %s\n' "$dest/$name"
 done

@@ -1,6 +1,6 @@
 # rf-skills-public
 
-**简体中文** · [English](README.en.md) · [安装](#安装) · [MIT](LICENSE)
+**简体中文** · [English](README.en.md) · [安装](#安装) · [MIT](LICENSE) · [v1.0.0](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
 
 四个可以单独安装的编程助手技能，涵盖项目文档、应用图标、网站素材和页面入口。仓库目前为私有，仅获授权的用户可克隆。
 
@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 让读者一眼找到项目用途和上手步骤 | [rf-github-readme-polish](skills/rf-github-readme-polish/SKILL.md) | 目标仓库和已有资料 |
 | 检查应用图标在 Dock 里为什么显得偏大 | [rf-macos-app-icon](skills/rf-macos-app-icon/SKILL.md) | macOS、图标源文件和项目构建工具 |
-| 从一份 SVG 导出网站图标和分享卡片 | [rf-svg-site-assets](skills/rf-svg-site-assets/SKILL.md) | Python 3、librsvg |
+| 从一份 SVG 导出网站图标和分享卡片 | [rf-svg-site-assets](skills/rf-svg-site-assets/SKILL.md) | Python 3.10+、librsvg |
 | 给静态站点添加可开关的统计页入口 | [rf-hidden-page](skills/rf-hidden-page/SKILL.md) | 可修改的站点和浏览器 |
 
 ## 安装
@@ -61,9 +61,11 @@ python3 skills/rf-svg-site-assets/scripts/generate_site_assets.py \
   --site-url https://example.com
 ```
 
-预期得到 7 张 PNG 和 1 张 SVG，包括 1200 × 630 的分享图。重复执行会替换同名输出。脚本只生成素材，页面标签和 manifest 需要另外更新。
+预期得到 7 张 PNG 和 1 张 SVG，包括 1200 × 630 的分享图。请使用独立输出目录。全部文件生成并校验后才替换旧产物，输出软链接或源文件冲突会中止任务。省略 `--tagline` 时副标题留空。脚本只生成素材，页面标签和 manifest 需要另外更新。
 
 ### 隐藏页面入口
+
+> 入口开关无法保护机密数据，服务端必须独立校验访问权限。
 
 > $rf-hidden-page 用模拟数据做一个只读统计页。首页用 /?admin=1 开启，/?admin=0 关闭。测试刷新、浏览器后退和多标签页退出。
 
@@ -74,5 +76,7 @@ python3 skills/rf-svg-site-assets/scripts/generate_site_assets.py \
 先比较新旧目录，备份自己的修改，再手动替换对应技能目录。卸载时只删除本次安装的目录，保留其他技能。
 
 ## 许可证
+
+安装脚本会为每个技能复制一份 MIT 许可证。手动安装或再次分发时，请将[许可证](LICENSE)一并放入各技能目录。
 
 [MIT License](LICENSE) · © 2026 wangruofeng

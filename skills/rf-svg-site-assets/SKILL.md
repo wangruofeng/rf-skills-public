@@ -18,11 +18,11 @@ Use this skill to derive web assets from one source SVG without replacing that e
      public/favicon.svg \
      --output-dir public \
      --brand "Brand Name" \
-     --tagline "Free Online SVG Editor in Your Browser" \
+     --tagline "Ideas worth keeping" \
      --site-url "https://example.com"
    ```
 
-   It creates or replaces only these derived files:
+   Use a separate output directory. Existing derived files are replaced only after validation. The generator rejects source collisions and symlinked output files. It creates or replaces these files:
 
    - `favicon-16.png`, `favicon-32.png`
    - `apple-touch-icon.png`
@@ -47,4 +47,4 @@ Use this skill to derive web assets from one source SVG without replacing that e
 
 ## Resource
 
-`scripts/generate_site_assets.py` requires `rsvg-convert` (librsvg). It exits before writing if that command is unavailable.
+`scripts/generate_site_assets.py` requires Python 3.10+ and `rsvg-convert` (librsvg). It exits before writing if that command is unavailable.
