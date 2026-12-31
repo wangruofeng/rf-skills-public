@@ -13,7 +13,37 @@ Four independently installable agent skills for documentation, app icons, web as
 
 ## Install
 
-Clone with an authorized GitHub account or open your existing checkout.
+### 1. Ask your assistant (recommended)
+
+Open your project in Codex or Claude Code and send this prompt. The assistant needs read access to this private GitHub repository.
+
+> Install `rf-svg-site-assets` from https://github.com/wangruofeng/rf-skills-public in this project only. Keep any existing copy intact. Check that you can read `SKILL.md` and show me how to invoke the skill.
+
+Choose another name from the table above or ask for all four skills.
+
+### 2. Use the skills CLI
+
+Run the [skills CLI](https://github.com/vercel-labs/skills) from your project root with Git, Node.js, npx and authorized Git credentials. List the skills, then choose one installation scope. Check for name conflicts before using `-y` to skip confirmation.
+
+```sh
+# List available skills
+npx skills add wangruofeng/rf-skills-public --list
+
+# Install only the web asset skill in this project
+npx skills add wangruofeng/rf-skills-public --skill rf-svg-site-assets -a codex -y
+
+# Current project, Codex (all four skills)
+npx skills add wangruofeng/rf-skills-public -a codex -y
+
+# Global, Claude Code (all four skills)
+npx skills add wangruofeng/rf-skills-public -g -a claude-code -y
+```
+
+Use `-g` for all projects. Set `-a` to `codex` or `claude-code`. Start a new session and type `$rf-svg-site-assets` in Codex or `/rf-svg-site-assets` in Claude Code.
+
+### 3. Install from source
+
+If you already have a checkout, open its root directory.
 
 ```sh
 git clone https://github.com/wangruofeng/rf-skills-public.git

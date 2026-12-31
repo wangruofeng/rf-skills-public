@@ -13,7 +13,37 @@
 
 ## 安装
 
-在有 GitHub 访问权限的环境中获取仓库。已有本地副本时直接进入仓库根目录。
+### 1. 自然语言安装（推荐）
+
+在目标项目里打开 Codex 或 Claude Code，直接发送下面这句话。仓库目前为私有，运行助手的环境需要有 GitHub 仓库读取权限。
+
+> 请从 https://github.com/wangruofeng/rf-skills-public 安装 `rf-svg-site-assets` 到当前项目，保留已有的同名技能。安装后检查能否读取 `SKILL.md`，告诉我怎么调用。
+
+也可以把技能名换成上表中的其他名称，或直接说“安装仓库里的全部四个技能”。
+
+### 2. 使用 skills CLI
+
+在目标项目根目录运行 [skills CLI](https://github.com/vercel-labs/skills)。需要 Git、Node.js、npx 和已授权的 Git 凭据。先查看列表，再任选一种安装范围。确认没有同名冲突后再使用 `-y` 跳过确认。
+
+```sh
+# 查看可用技能
+npx skills add wangruofeng/rf-skills-public --list
+
+# 只给当前项目安装网站素材技能
+npx skills add wangruofeng/rf-skills-public --skill rf-svg-site-assets -a codex -y
+
+# 当前项目，Codex，全部四个技能
+npx skills add wangruofeng/rf-skills-public -a codex -y
+
+# 全局，Claude Code，全部四个技能
+npx skills add wangruofeng/rf-skills-public -g -a claude-code -y
+```
+
+`-g` 表示所有项目可用。按需将 `-a` 后的值换成 `codex` 或 `claude-code`。重新打开会话，在 Codex 输入 `$rf-svg-site-assets`，或在 Claude Code 输入 `/rf-svg-site-assets`。
+
+### 3. 从本地源码安装
+
+已有仓库副本时，直接进入仓库根目录。
 
 ```sh
 git clone https://github.com/wangruofeng/rf-skills-public.git
