@@ -1,0 +1,4 @@
+interface:
+  display_name: "macOS 应用图标规范"
+  short_description: "制作和检查 macOS 应用图标、Dock 留边与 ICNS 打包产物"
+  default_prompt: "使用 $rf-macos-app-icon 检查并调整这个项目的 macOS Dock 图标，并验证打包产物。"

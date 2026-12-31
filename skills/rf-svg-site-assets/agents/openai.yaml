@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Site Assets"
+  short_description: "Generate favicon, PWA and SEO visual assets from one SVG."
+  default_prompt: "Use $svg-site-assets to generate website icon and SEO assets from public/favicon.svg."

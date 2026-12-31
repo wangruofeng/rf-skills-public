@@ -1,0 +1,4 @@
+interface:
+  display_name: "网站隐藏页面"
+  short_description: "为网站添加按浏览器开启的隐藏页面、自动跳转与数据质量洞察"
+  default_prompt: "使用 $rf-hidden-page 为当前网站添加隐藏的数据洞察页面，验证开启、关闭和直接访问行为。"
